@@ -24,6 +24,30 @@
           "value": "确定每个切口右侧的阿贝尔幂允许整条词非周期时，块长上界的最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible bound at exponent one is one, whose predecessor admits no nonempty block. At exponents at least two, cap one makes each pair of successive letters equal. For squares Example 4.2 supplies a globally nonperiodic binary word at cap two.",
+        "correspondence": {
+          "conclusion": "The target requires a computable least-cap function. For every positive exponent the output is positive, permits a nonperiodic word, and has a predecessor at which every right repetitive word is globally periodic.",
+          "correspondence": "Comparisons with the first block give pairwise abelian equivalence. At positive caps natural subtraction gives the proper predecessor. Monotonicity of the local cap turns periodicity there into minimality at all smaller caps.",
+          "definitions": "Sections 2.1 and 2.2 give ordinary bi-infinite periodicity and local right abelian powers. In Lean, a word is an integer-indexed finite-alphabet function. Each positive block length produces consecutive lists with equal counts for every letter.",
+          "hypotheses": "The alphabet is finite and nonempty, the word is bi-infinite, and the exponent is positive. A block length is chosen per cut under a common cap. The cap depends only on the exponent.",
+          "reviewer": "site-review-xIVb4_Kl9-Isn0AvPCr3lBXQBTQ5i8ohgQP--NSPDic",
+          "scope": "Problem 6.1 also poses a separate centered threshold question. Reversal gives the equivalent left threshold. Problem 6.2 asks for two fixed centered lengths, and its right-sided analogue from Theorem 5.2 supplies no exact threshold. Problem 6.3 concerns abelian global periodicity.",
+          "source_statement": "Section 6, Open Problem 6.1, printed page 14 and PDF page 12, asks for a bound depending on each exponent, with a nonperiodic word at that cap and universal periodicity at the preceding cap. This target selects its right repetitivity branch."
+        },
+        "dependencies": "The static target imports Mathlib and defines the needed predicates locally. Section 2 supplies their meanings. Theorem 4.1 and Example 4.2 are contextual partial results. The registered Trureturing result addresses only Problem 6.2.",
+        "domains": "Integer indices cover both tails, natural numbers encode positive exponents, block lengths and periods, and Fin of positive size represents an arbitrary finite nonempty alphabet up to relabeling.",
+        "evidence": {
+          "audit_sha256": "0580109f8c942df2c9139a9b3539bf7c6e6794fc2e3b842e4703967c00cda9c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed68e3f8877058b08bbdb45e0696a6d15e2777565c20550832321652a5e8fb35"
+        },
+        "nonvacuity": "Theorem 4.1 supplies a nonperiodic witness under a finite cap at each positive exponent. Constant words satisfy the local condition for every positive cap. The example at exponent two has periodic tails and no ordinary global period.",
+        "preparer": "site-publication-c26e84e7e4c5ead1175134b3159a653282b4033f",
+        "reviewer": "site-review-xIVb4_Kl9-Isn0AvPCr3lBXQBTQ5i8ohgQP--NSPDic",
+        "source_sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4",
+        "target_digest": "948a14975e8ad81ca070a97991a2f335028bc185c5c249a1793fc1c072d555de"
+      },
       "source": {
         "authors": [
           "Sergey Avgustinovich",
@@ -36,7 +60,7 @@
         "revision": "c26e84e7e4c5ead1175134b3159a653282b4033f",
         "sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "948a14975e8ad81ca070a97991a2f335028bc185c5c249a1793fc1c072d555de"
     }
   }
