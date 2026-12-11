@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-010854-4C4C-MinimumAbelianRightRepetitivityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Sigma$ be a finite nonempty alphabet and let $w=(w_n)_{n\\in\\mathbb Z}$ be a bi-infinite word over $\\Sigma$. The word is periodic if there is a positive integer $p$ with $w_{n+p}=w_n$ for every $n\\in\\mathbb Z$. Two finite blocks are abelian equivalent if each letter occurs equally often in both.\n\nFor a positive integer $k$, call $w$ $(k,L)$-abelian right repetitive if, for every cut $i\\in\\mathbb Z$ between $w_i$ and $w_{i+1}$, there is an integer $d$ with $1\\le d\\le L$ such that the factor $w_{i+1}\\cdots w_{i+kd}$ consists of $k$ consecutive, pairwise abelian-equivalent blocks of length $d$.\n\nDetermine the least bound $L(k)$ for each positive integer $k$. At $L(k)$ there must exist a finite nonempty alphabet and a nonperiodic bi-infinite word that is $(k,L(k))$-abelian right repetitive. At $L(k)-1$, every $(k,L(k)-1)$-abelian right repetitive bi-infinite word over every finite nonempty alphabet must be periodic.",
+          "title": "Minimum block-length bound for abelian right repetitivity",
+          "value": "Determine the exact block-length threshold at which right abelian powers at every cut first become compatible with a globally nonperiodic word."
+        },
+        "zh": {
+          "statement": "设 $\\Sigma$ 为有限非空字母表，$w=(w_n)_{n\\in\\mathbb Z}$ 为其上的双无限词。若存在正整数 $p$，使每个 $n\\in\\mathbb Z$ 都满足 $w_{n+p}=w_n$，则称 $w$ 为周期词。若两个有限块中每个字母的出现次数均相同，则称这两个块阿贝尔等价。\n\n给定正整数 $k$。若对每个 $i\\in\\mathbb Z$，在 $w_i$ 与 $w_{i+1}$ 之间的切口都存在整数 $d$，满足 $1\\le d\\le L$，且因子 $w_{i+1}\\cdots w_{i+kd}$ 由 $k$ 个连续、两两阿贝尔等价的长度为 $d$ 的块组成，则称 $w$ 具有 $(k,L)$-右阿贝尔重复性。\n\n对每个正整数 $k$，求最小上界 $L(k)$。上界为 $L(k)$ 时，须存在某个有限非空字母表上的非周期双无限词，具有 $(k,L(k))$-右阿贝尔重复性。上界为 $L(k)-1$ 时，任意有限非空字母表上具有 $(k,L(k)-1)$-右阿贝尔重复性的双无限词都须为周期词。",
+          "title": "右阿贝尔重复性的最小块长上界",
+          "value": "确定每个切口右侧的阿贝尔幂允许整条词非周期时，块长上界的最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergey Avgustinovich",
+          "Juhani Karhumäki",
+          "Svetlana Puzynina"
+        ],
+        "locator": "Section 6, Open Problem 6.1, printed page 14, PDF page 12, the abelian right repetitive part.",
+        "path": "README.md",
+        "prior_credit": "The authors provide a general upper bound in Theorem 4.1 and give the abelian-square case in Example 4.2. Reversing the word gives the corresponding left-repetitive threshold.",
+        "revision": "c26e84e7e4c5ead1175134b3159a653282b4033f",
+        "sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4"
+      },
+      "state": "preparing",
+      "target_digest": "948a14975e8ad81ca070a97991a2f335028bc185c5c249a1793fc1c072d555de"
+    }
+  }
 }
