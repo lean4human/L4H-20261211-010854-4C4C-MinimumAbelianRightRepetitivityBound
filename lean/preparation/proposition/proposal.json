@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Sigma$ be a finite nonempty alphabet and let $w=(w_n)_{n\\in\\mathbb Z}$ be a bi-infinite word over $\\Sigma$.",
+      "id": "alphabet-and-indexing",
+      "lean_fragment": "        (∃ r : ℕ, 0 < r ∧ ∃ w : ℤ → Fin r,\n          rightRepetitive r k bound w ∧ ¬ periodic r w) ∧\n        (∀ (r : ℕ) (w : ℤ → Fin r),\n          0 < r → rightRepetitive r k (bound - 1) w → periodic r w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word is periodic if there is a positive integer $p$ with $w_{n+p}=w_n$ for every $n\\in\\mathbb Z$.",
+      "id": "ordinary-periodicity",
+      "lean_fragment": "  let periodic := fun (r : ℕ) (w : ℤ → Fin r) =>\n    ∃ p : ℕ, 0 < p ∧ ∀ i : ℤ, w (i + (p : ℤ)) = w i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two finite blocks are abelian equivalent if each letter occurs equally often in both.",
+      "id": "abelian-equivalence",
+      "lean_fragment": "      ∀ (j : Fin k) (a : Fin r),\n        let block := fun (s : ℤ) =>\n          List.ofFn (fun t : Fin d => w (s + (t.val : ℤ)))\n        (block (i + 1 + (j.val : ℤ) * (d : ℤ))).count a =\n          (block (i + 1)).count a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $k$, call $w$ $(k,L)$-abelian right repetitive if, for every cut $i\\in\\mathbb Z$ between $w_i$ and $w_{i+1}$, there is an integer $d$ with $1\\le d\\le L$ such that the factor $w_{i+1}\\cdots w_{i+kd}$ consists of $k$ consecutive, pairwise abelian-equivalent blocks of length $d$.",
+      "id": "right-power-at-every-cut",
+      "lean_fragment": "  let rightRepetitive := fun (r k bound : ℕ) (w : ℤ → Fin r) =>\n    ∀ i : ℤ, ∃ d : ℕ, 0 < d ∧ d ≤ bound ∧\n      ∀ (j : Fin k) (a : Fin r),\n        let block := fun (s : ℤ) =>\n          List.ofFn (fun t : Fin d => w (s + (t.val : ℤ)))\n        (block (i + 1 + (j.val : ℤ) * (d : ℤ))).count a =\n          (block (i + 1)).count a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean goal represents determining the bound by asking for a computable function of $k$ whose value satisfies both threshold conditions.",
+      "id": "effective-threshold",
+      "lean_fragment": "  ∃ threshold : ℕ → ℕ, Computable threshold ∧\n    ∀ k : ℕ, 0 < k →\n      let bound := threshold k\n      0 < bound ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $L(k)$ there must exist a finite nonempty alphabet and a nonperiodic bi-infinite word that is $(k,L(k))$-abelian right repetitive.",
+      "id": "nonperiodic-witness-at-threshold",
+      "lean_fragment": "      0 < bound ∧\n        (∃ r : ℕ, 0 < r ∧ ∃ w : ℤ → Fin r,\n          rightRepetitive r k bound w ∧ ¬ periodic r w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $L(k)-1$, every $(k,L(k)-1)$-abelian right repetitive bi-infinite word over every finite nonempty alphabet must be periodic.",
+      "id": "universal-periodicity-at-predecessor",
+      "lean_fragment": "        (∀ (r : ℕ) (w : ℤ → Fin r),\n          0 < r → rightRepetitive r k (bound - 1) w → periodic r w)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c26e84e7e4c5ead1175134b3159a653282b4033f",
+  "reading": {
+    "en": {
+      "contribution": "For each positive exponent, a solution gives an effective rule for the least cap, with a nonperiodic witness at that cap and ordinary periodicity for every eligible word at the preceding cap.",
+      "credit": "Sergey Avgustinovich, Juhani Karhumäki, and Svetlana Puzynina posed the right repetitivity question in Open Problem 6.1. Their Theorem 4.1 gives a general upper bound, and their Example 4.2 settles the case of two blocks under ordinary periodicity.",
+      "motivation": "The question asks how small a uniform cap on the lengths of blocks in right abelian powers can be before local repetitions at every cut are compatible with a globally nonperiodic word.",
+      "statement": "Let $\\Sigma$ be a finite nonempty alphabet and let $w=(w_n)_{n\\in\\mathbb Z}$ be a bi-infinite word over $\\Sigma$. The word is periodic if there is a positive integer $p$ with $w_{n+p}=w_n$ for every $n\\in\\mathbb Z$. Two finite blocks are abelian equivalent if each letter occurs equally often in both.\n\nFor a positive integer $k$, call $w$ $(k,L)$-abelian right repetitive if, for every cut $i\\in\\mathbb Z$ between $w_i$ and $w_{i+1}$, there is an integer $d$ with $1\\le d\\le L$ such that the factor $w_{i+1}\\cdots w_{i+kd}$ consists of $k$ consecutive, pairwise abelian-equivalent blocks of length $d$.\n\nDetermine the least bound $L(k)$ for each positive integer $k$. At $L(k)$ there must exist a finite nonempty alphabet and a nonperiodic bi-infinite word that is $(k,L(k))$-abelian right repetitive. At $L(k)-1$, every $(k,L(k)-1)$-abelian right repetitive bi-infinite word over every finite nonempty alphabet must be periodic.",
+      "title": "Minimum block-length bound for abelian right repetitivity"
+    },
+    "zh": {
+      "contribution": "解答须给出对每个正整数指数有效的最小上界求值规则，在该上界处给出非周期词，并证明所有满足前一上界的词都具有普通周期。",
+      "credit": "谢尔盖·阿夫古斯季诺维奇、尤哈尼·卡尔胡迈基和斯韦特兰娜·普济尼娜在开放问题 6.1 中提出了右阿贝尔重复性的阈值问题。他们的定理 4.1 给出一般上界，例 4.2 在普通周期性的意义下确定了两个块的情形。",
+      "motivation": "每个切口的右侧都有一个阿贝尔幂时，问题是块长的统一上界最小可以取到多少，才允许整条双无限词不具有普通周期。",
+      "statement": "设 $\\Sigma$ 为有限非空字母表，$w=(w_n)_{n\\in\\mathbb Z}$ 为其上的双无限词。若存在正整数 $p$，使每个 $n\\in\\mathbb Z$ 都满足 $w_{n+p}=w_n$，则称 $w$ 为周期词。若两个有限块中每个字母的出现次数均相同，则称这两个块阿贝尔等价。\n\n给定正整数 $k$。若对每个 $i\\in\\mathbb Z$，在 $w_i$ 与 $w_{i+1}$ 之间的切口都存在整数 $d$，满足 $1\\le d\\le L$，且因子 $w_{i+1}\\cdots w_{i+kd}$ 由 $k$ 个连续、两两阿贝尔等价的长度为 $d$ 的块组成，则称 $w$ 具有 $(k,L)$-右阿贝尔重复性。\n\n对每个正整数 $k$，求最小上界 $L(k)$。上界为 $L(k)$ 时，须存在某个有限非空字母表上的非周期双无限词，具有 $(k,L(k))$-右阿贝尔重复性。上界为 $L(k)-1$ 时，任意有限非空字母表上具有 $(k,L(k)-1)$-右阿贝尔重复性的双无限词都须为周期词。",
+      "title": "右阿贝尔重复性的最小块长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-010854-4C4C-MinimumAbelianRightRepetitivityBound",
+  "review_scope": {
+    "boundary_cases": "The first admissible bound at exponent one is one, whose predecessor admits no nonempty block. At exponents at least two, cap one makes each pair of successive letters equal. For squares Example 4.2 supplies a globally nonperiodic binary word at cap two.",
+    "correspondence": {
+      "conclusion": "The target requires a computable least-cap function. For every positive exponent the output is positive, permits a nonperiodic word, and has a predecessor at which every right repetitive word is globally periodic.",
+      "correspondence": "Comparisons with the first block give pairwise abelian equivalence. At positive caps natural subtraction gives the proper predecessor. Monotonicity of the local cap turns periodicity there into minimality at all smaller caps.",
+      "definitions": "Sections 2.1 and 2.2 give ordinary bi-infinite periodicity and local right abelian powers. In Lean, a word is an integer-indexed finite-alphabet function. Each positive block length produces consecutive lists with equal counts for every letter.",
+      "hypotheses": "The alphabet is finite and nonempty, the word is bi-infinite, and the exponent is positive. A block length is chosen per cut under a common cap. The cap depends only on the exponent.",
+      "reviewer": "site-review-xIVb4_Kl9-Isn0AvPCr3lBXQBTQ5i8ohgQP--NSPDic",
+      "scope": "Problem 6.1 also poses a separate centered threshold question. Reversal gives the equivalent left threshold. Problem 6.2 asks for two fixed centered lengths, and its right-sided analogue from Theorem 5.2 supplies no exact threshold. Problem 6.3 concerns abelian global periodicity.",
+      "source_statement": "Section 6, Open Problem 6.1, printed page 14 and PDF page 12, asks for a bound depending on each exponent, with a nonperiodic word at that cap and universal periodicity at the preceding cap. This target selects its right repetitivity branch."
+    },
+    "dependencies": "The static target imports Mathlib and defines the needed predicates locally. Section 2 supplies their meanings. Theorem 4.1 and Example 4.2 are contextual partial results. The registered Trureturing result addresses only Problem 6.2.",
+    "domains": "Integer indices cover both tails, natural numbers encode positive exponents, block lengths and periods, and Fin of positive size represents an arbitrary finite nonempty alphabet up to relabeling.",
+    "nonvacuity": "Theorem 4.1 supplies a nonperiodic witness under a finite cap at each positive exponent. Constant words satisfy the local condition for every positive cap. The example at exponent two has periodic tails and no ordinary global period.",
+    "preparer": "site-publication-c26e84e7e4c5ead1175134b3159a653282b4033f",
+    "reviewer": "site-review-xIVb4_Kl9-Isn0AvPCr3lBXQBTQ5i8ohgQP--NSPDic",
+    "source_sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4",
+    "target_digest": "948a14975e8ad81ca070a97991a2f335028bc185c5c249a1793fc1c072d555de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergey Avgustinovich",
+      "Juhani Karhumäki",
+      "Svetlana Puzynina"
+    ],
+    "locator": "Section 6, Open Problem 6.1, printed page 14, PDF page 12, the abelian right repetitive part.",
+    "path": "README.md",
+    "prior_credit": "The authors provide a general upper bound in Theorem 4.1 and give the abelian-square case in Example 4.2. Reversing the word gives the corresponding left-repetitive threshold.",
+    "revision": "c26e84e7e4c5ead1175134b3159a653282b4033f",
+    "sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4"
+  },
+  "source_digest": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4",
+  "sources": {
+    "README.md": {
+      "sha256": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let periodic := fun (r : ℕ) (w : ℤ → Fin r) =>\n    ∃ p : ℕ, 0 < p ∧ ∀ i : ℤ, w (i + (p : ℤ)) = w i\n  let rightRepetitive := fun (r k bound : ℕ) (w : ℤ → Fin r) =>\n    ∀ i : ℤ, ∃ d : ℕ, 0 < d ∧ d ≤ bound ∧\n      ∀ (j : Fin k) (a : Fin r),\n        let block := fun (s : ℤ) =>\n          List.ofFn (fun t : Fin d => w (s + (t.val : ℤ)))\n        (block (i + 1 + (j.val : ℤ) * (d : ℤ))).count a =\n          (block (i + 1)).count a\n  ∃ threshold : ℕ → ℕ, Computable threshold ∧\n    ∀ k : ℕ, 0 < k →\n      let bound := threshold k\n      0 < bound ∧\n        (∃ r : ℕ, 0 < r ∧ ∃ w : ℤ → Fin r,\n          rightRepetitive r k bound w ∧ ¬ periodic r w) ∧\n        (∀ (r : ℕ) (w : ℤ → Fin r),\n          0 < r → rightRepetitive r k (bound - 1) w → periodic r w)\n",
+    "state": "preparing",
+    "target_digest": "948a14975e8ad81ca070a97991a2f335028bc185c5c249a1793fc1c072d555de"
+  },
+  "target_id": "proposition"
+}

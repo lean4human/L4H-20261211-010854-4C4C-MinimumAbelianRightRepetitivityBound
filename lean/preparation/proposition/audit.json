@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero is excluded explicitly. Size one remains in the universal part and its only word is constant.",
+      "clause": "alphabet-and-indexing",
+      "conclusion": "The same size-indexed word model is used at the threshold and at its predecessor, with the alphabet free to vary in both.",
+      "definitions": "A finite alphabet of size r can be renamed as Fin r. A function from the integers to Fin r represents a bi-infinite word.",
+      "dependencies": "Alphabet relabeling by a bijection preserves letter counts and ordinary periodicity, so no order on letters enters the claim.",
+      "hypotheses": "The positive cardinality condition is a conjunct for the witness and an explicit antecedent for the universal assertion.",
+      "nonvacuity": "Every positive size admits constant words. The unrestricted existential size also permits the binary examples in the paper.",
+      "quantifiers": "The witness quantifies existentially over the alphabet size and its word. The predecessor condition quantifies universally over both.",
+      "scope_and_credit": "This is the finite nonempty alphabet and bi-infinite word convention in Section 2.1 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period one is allowed and is exactly the constant-word case. There is no exception permitting finitely many defective positions.",
+      "clause": "ordinary-periodicity",
+      "conclusion": "The predicate describes global ordinary periodicity and its negation supplies the claimed type of witness at the threshold.",
+      "definitions": "The identity is equality of letters after adding a fixed natural period as an integer, equivalent to repetition of one finite block.",
+      "dependencies": "The predicate uses integer addition, the natural positivity condition, and equality in the finite alphabet.",
+      "hypotheses": "The word is defined on all integers and the positive shift precludes the identity at shift zero from serving as a period.",
+      "nonvacuity": "Constant words satisfy the predicate, and a nonconstant word with a constant left tail can fail it, as in Example 4.2.",
+      "quantifiers": "One positive period is chosen for the whole word and the shift identity is then required at every integer index.",
+      "scope_and_credit": "Section 2.1 defines ordinary bi-infinite periodicity. Example 4.2 separately names ultimate periodicity of the two tails.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block equals itself, which gives the intended comparison when the exponent is one. Length zero is excluded outside this clause.",
+      "clause": "abelian-equivalence",
+      "conclusion": "Equality of every block count with the first gives pairwise equality of the counts by transitivity, and conversely.",
+      "definitions": "List.ofFn enumerates the letters within one block. Counting a letter in that list gives its multiplicity in the factor.",
+      "dependencies": "The formal comparison uses List.ofFn and List.count over a finite alphabet whose equality is decidable.",
+      "hypotheses": "All blocks use the same positive length. Their equality condition concerns multiplicities in the finite alphabet.",
+      "nonvacuity": "The predicate allows distinct block orders with the same multiplicities, for instance a two-letter block and its reversal.",
+      "quantifiers": "At each admissible cut and length, the comparison is made for each of the k blocks and each letter in the alphabet.",
+      "scope_and_credit": "Section 2.2 supplies the letter-count definition and the pairwise abelian equivalence convention for a power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For bound zero, no cut can have a positive block length. Negative cut indices are allowed by the integer index type.",
+      "clause": "right-power-at-every-cut",
+      "conclusion": "This is the original abelian right repetitivity predicate with the right factor starting just after the cut.",
+      "definitions": "Zero-based block index j starts at i plus one plus j times the length. The concatenation ends at i plus k times the length.",
+      "dependencies": "Integer indexing implements the cut and finite indices implement the consecutive blocks and positions within them.",
+      "hypotheses": "The exponent is positive in the outer goal. The local witness is positive and is bounded above by the one global bound.",
+      "nonvacuity": "For a constant word and any positive bound, length one works at every cut for every positive exponent.",
+      "quantifiers": "For each integer cut, a block length is chosen locally and then used for all k consecutive blocks to its right.",
+      "scope_and_credit": "Section 2.2 defines the right condition for k blocks on one side and the central condition separately for twice the exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at zero is unrestricted by the threshold conditions. At exponent one the first positive bound is the expected value.",
+      "clause": "effective-threshold",
+      "conclusion": "The computability conjunct makes this an effective threshold determination task with exact conditions for its output.",
+      "definitions": "The function value is the proposed block-length bound and the two following conjuncts characterize it pointwise.",
+      "dependencies": "The definition uses Mathlib Computable on natural numbers. The target supplies neither a candidate formula nor a complexity bound.",
+      "hypotheses": "The boundary obligations are restricted to positive exponents, and all tested outputs are required to be positive.",
+      "nonvacuity": "Theorem 4.1 supplies a finite upper bound for each exponent. The frozen goal additionally requires an effective threshold function.",
+      "quantifiers": "One computable function of a natural number is selected before ranging over all positive exponents.",
+      "scope_and_credit": "This explicitly formalizes the words find the bound depending on the exponent in Open Problem 6.1 as an effective determination task.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness cannot use a size-one alphabet. For abelian squares a binary word with a constant left tail provides the example at bound two.",
+      "clause": "nonperiodic-witness-at-threshold",
+      "conclusion": "The threshold is attained by a nonperiodic witness at its stated value, as required by the first half of the source question.",
+      "definitions": "The witness satisfies the right repetitivity predicate at the function value and fails the global ordinary periodicity predicate.",
+      "dependencies": "This condition uses the two separately checked predicates and positive finite cardinality, with no other restriction on the word.",
+      "hypotheses": "One common bound applies to all cuts of the witness, while the chosen block length at a given cut can depend on that cut.",
+      "nonvacuity": "Theorem 4.1 provides witnesses at one more than the exponent, while Example 4.2 gives an attainable smaller bound for squares.",
+      "quantifiers": "For each positive exponent the threshold admits some positive finite alphabet size and some bi-infinite word over that alphabet.",
+      "scope_and_credit": "The existential direction is from the right-hand part of Problem 6.1. The two cited results are supporting partial evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold one the predecessor is zero and no positive block length is available. Bound one forces a constant word when the exponent is at least two.",
+      "clause": "universal-periodicity-at-predecessor",
+      "conclusion": "The conclusion is ordinary periodicity. By monotonicity in the length cap, no smaller cap can admit a nonperiodic word.",
+      "definitions": "For a positive natural threshold its natural predecessor agrees with subtracting one from the ordinary integer bound.",
+      "dependencies": "Monotonicity follows by reusing a local length chosen under a smaller cap at a larger cap, leaving every letter count unchanged.",
+      "hypotheses": "A word over a nonempty alphabet is assumed right repetitive at the predecessor, with no binary alphabet or fixed-length restriction.",
+      "nonvacuity": "At a positive predecessor constant words satisfy the antecedent. The zero-cap edge case agrees with the nonempty power convention.",
+      "quantifiers": "For a fixed positive exponent the implication is universal over all positive finite alphabet sizes and over all corresponding words.",
+      "scope_and_credit": "This is the universal direction of Problem 6.1. The neighboring problem about two fixed lengths and centered powers has a different premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed68e3f8877058b08bbdb45e0696a6d15e2777565c20550832321652a5e8fb35",
+  "repository": "lean4human/L4H-20261211-010854-4C4C-MinimumAbelianRightRepetitivityBound",
+  "reviewer_operation": "site-review-xIVb4_Kl9-Isn0AvPCr3lBXQBTQ5i8ohgQP--NSPDic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Section 6 wording, the paper definitions in Sections 2.1 and 2.2, and the frozen manuscript and Lean file were matched clause by clause. The two threshold directions cover the whole right branch of Problem 6.1 for every positive exponent. The target retains the finite nonempty alphabet, integer cuts, a choice of positive length per cut, right-sided indexing, and global ordinary periodicity. Computability records the requirement to determine the threshold effectively. The theorem and example quoted as background do not change any hypothesis.",
+  "source_digest": "4b9d509dfd604f8bc9b10f774f060621f52b1c5ac87d0945e92ccb14bd1f4fb4",
+  "target_id": "proposition"
+}
